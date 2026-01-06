@@ -1,0 +1,185 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f7fb;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 230px;
+    background: #1e2a38;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.sidebar li:hover {
+    background: #3f8efc;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+th {
+    background: #3f8efc;
+    color: white;
+}
+
+#mapid {
+    height: 400px;
+    border-radius: 15px;
+}
+.ranking-table {
+    width: 70%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.ranking-table th {
+    background: linear-gradient(45deg, #3f8efc, #5aa0ff);
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.ranking-table td {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.ranking-table tr:nth-child(even) {
+    background: #f2f6fc;
+}
+
+.rank {
+    font-weight: bold;
+    color: #3f8efc;
+}
+.dashboard-header {
+    margin-bottom: 20px;
+}
+
+.dashboard-header p {
+    color: #555;
+    margin-top: -10px;
+}
+
+.card.stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 260px;
+    padding: 22px;
+    border-radius: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.card.stat .icon {
+    font-size: 32px;
+}
+
+.card.stat small {
+    color: #666;
+    font-size: 13px;
+}
+
+.card.stat h2 {
+    margin: 0;
+}
+
+/* WARNA */
+.card.stat.blue {
+    background: linear-gradient(45deg, #3f8efc, #5aa0ff);
+    color: white;
+}
+
+.card.stat.green {
+    background: linear-gradient(45deg, #34c759, #4cd964);
+    color: white;
+}
+
+.card.stat.purple {
+    background: linear-gradient(45deg, #9b59b6, #b37bd6);
+    color: white;
+}
+.dashboard-description {
+    max-width: 850px;
+    background: #ffffff;
+    padding: 16px 20px;
+    border-left: 5px solid #3f8efc;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.dashboard-description p {
+    margin: 0;
+    color: #444;
+    line-height: 1.6;
+    font-size: 14.5px;
+}

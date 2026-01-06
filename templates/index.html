@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Diabetes Jabar</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🩺 Diabetes</h2>
+        <ul>
+            <li onclick="showSection('dashboard')">📊 Dashboard</li>
+            <li onclick="showSection('grafik')">📈 Grafik</li>
+            <li onclick="showSection('ranking')">🏆 Ranking</li>
+            <li onclick="showSection('data')">📋 Data</li>
+            <li onclick="showSection('map')">🗺️ Peta</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <h1>Dashboard</h1>
+            <div class="dashboard-header">
+    <h1>📊 Dashboard Ringkasan</h1>
+    <div class="dashboard-description">
+    <p>
+        Dashboard ini menampilkan ringkasan data jumlah penderita
+        <b>Diabetes Melitus</b> di Provinsi <b>Jawa Barat</b> berdasarkan
+        kabupaten/kota dan tahun pengamatan.
+        Data ini bertujuan untuk memberikan gambaran umum mengenai
+        sebaran dan tren kasus Diabetes Melitus sebagai dasar
+        analisis dan pengambilan keputusan.
+    </p>
+</div>
+
+    <p>Ringkasan data penderita Diabetes Melitus di Jawa Barat</p>
+</div>
+
+<div class="cards">
+    <div class="card stat blue">
+        <span class="icon">📄</span>
+        <div>
+            <small>Total Data</small>
+            <h2>{{ total_data }}</h2>
+        </div>
+    </div>
+
+    <div class="card stat green">
+        <span class="icon">🏙️</span>
+        <div>
+            <small>Kabupaten/Kota</small>
+            <h2>{{ jumlah_kabupaten }}</h2>
+        </div>
+    </div>
+
+    <div class="card stat purple">
+        <span class="icon">📅</span>
+        <div>
+            <small>Rentang Tahun</small>
+            <h2>{{ tahun_min }} – {{ tahun_max }}</h2>
+        </div>
+    </div>
+</div>
+
+        </section>
+
+        <!-- GRAFIK -->
+        <section id="grafik" class="section">
+            <h1>Grafik Tren</h1>
+            <canvas id="chart"></canvas>
+        </section>
+
+        <!-- RANKING -->
+        <section id="ranking" class="section">
+            <h1>🏆 Top 5 Kabupaten/Kota Penderita Diabetes</h1>
+
+            <table class="ranking-table">
+                <tr>
+                    <th>Peringkat</th>
+                    <th>Nama Kabupaten/Kota</th>
+                    <th>Total Penderita DM</th>
+                </tr>
+
+                {% for k, v in top5.items() %}
+                <tr>
+                    <td class="rank">{{ loop.index }}</td>
+                    <td>{{ k }}</td>
+                    <td>{{ "{:,}".format(v) }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <!-- DATA -->
+        <section id="data" class="section">
+            <h1>Data Diabetes</h1>
+            <input
+                type="text"
+                id="searchInput"
+                onkeyup="searchTable()"
+                placeholder="Cari kabupaten..."
+            >
+
+            <table id="dataTable" class="ranking-table data-table">
+                <tr>
+                    <th>Kabupaten</th>
+                    <th>Jumlah DM</th>
+                    <th>Tahun</th>
+                </tr>
+
+                {% for r in tables %}
+                <tr>
+                    <td>{{ r.nama_kabupaten_kota }}</td>
+                    <td>{{ r.jumlah_penderita_dm }}</td>
+                    <td>{{ r.tahun }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <!-- MAP -->
+        <section id="map" class="section">
+            <h1>Peta Jawa Barat</h1>
+            <div id="mapid"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- DATA KE JAVASCRIPT -->
+<script>
+    const chartLabels = {{ chart_labels | tojson }};
+    const chartValues = {{ chart_values | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
